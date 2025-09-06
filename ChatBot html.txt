@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Islamic ChatBot</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f4f4f4; }
+        h2 { color: #2c3e50; }
+        #chat { 
+            border: 2px solid #3498db; 
+            padding: 10px; 
+            width: 500px; 
+            height: 400px; 
+            overflow-y: scroll; 
+            background: white; 
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+        #userInput { width: 400px; padding: 5px; }
+        button { padding: 6px 10px; background-color: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #2980b9; }
+    </style>
+</head>
+<body>
+    <h2>Islamic ChatBot</h2>
+    <div id="chat"></div>
+    <input type="text" id="userInput" placeholder="Ask a question here">
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        const chat = document.getElementById("chat");
+
+        // Islamic questions and answers
+        const qa = {
+            "what is islam": "Islam is submission to the will of Allah, following His guidance through the Qur'an and the Sunnah.",
+            "who is the prophet": "The Prophet Muhammad ﷺ is the last messenger of Allah, sent to guide humanity.",
+            "what is quran": "The Qur'an is the holy book of Islam, revealed to the Prophet Muhammad ﷺ over 23 years.",
+            "what is hadith": "Hadith are the sayings, actions, and approvals of the Prophet Muhammad ﷺ, which guide us in understanding Islam.",
+            "what is akhlaq": "Akhlaq is character and morality in Islam. The Prophet ﷺ said: 'I was only sent to perfect good character.'",
+            "what is salah": "Salah is the ritual prayer in Islam, performed five times a day.",
+            "what is fasting": "Fasting (Sawm) is abstaining from food, drink, and other physical needs from dawn to sunset during Ramadan, for the sake of Allah.",
+            "what is zakat": "Zakat is the obligatory charity given to help the poor and needy, one of the five pillars of Islam.",
+            "what is hajj": "Hajj is the pilgrimage to Mecca, required once in a lifetime for those who are able.",
+            "who should i obey": "In Islam, you obey Allah first, then the Prophet ﷺ, and then parents and those in authority, within the limits of Shariah.",
+            "hadith about mother": "The Prophet ﷺ said: 'Your mother, your mother, your mother, then your father.' (Bukhari & Muslim)",
+            "jannah under mothers feet": "The Prophet ﷺ said: 'Paradise lies at the feet of your mother.' (al-Nasā’ī, Ahmad)",
+            "hadith about truthfulness": "The Prophet ﷺ said: 'Adhere to truthfulness, for truthfulness leads to righteousness, and righteousness leads to Jannah. Beware of lying, for lying leads to wickedness, and wickedness leads to the Fire.' (Abu Dawood)",
+            "hadith about patience": "The Prophet ﷺ said: 'No one is given a gift better and more comprehensive than patience.' (Bukhari, Muslim)",
+            "what is taqwa": "Taqwa is being conscious of Allah, fearing His displeasure, and striving to obey Him in all aspects of life.",
+            "what is jihad": "Jihad means striving or struggling in the way of Allah, which can include personal self-improvement, seeking knowledge, or defending Islam.",
+            "what is dhikr": "Dhikr is the remembrance of Allah through phrases of praise, gratitude, and glorification.",
+            "what is dua": "Dua is supplication, a personal prayer to Allah asking for guidance, help, or forgiveness.",
+            "what is shirk": "Shirk is associating partners with Allah or worshiping others besides Him, which is the gravest sin in Islam."
+        };
+
+        // Display list of available questions
+        chat.innerHTML = "<b>Questions you can ask:</b><br>";
+        for (let question in qa) {
+            chat.innerHTML += "- " + question + "<br>";
+        }
+        chat.innerHTML += "<br>";
+
+        function sendMessage() {
+            const userInput = document.getElementById("userInput").value.toLowerCase();
+            if(userInput.trim() === "") return;
+
+            chat.innerHTML += "<b>You:</b> " + userInput + "<br>";
+
+            if(userInput.includes("bye")) {
+                chat.innerHTML += "<b>ChatBot:</b> Wa Alaikum Assalam! Goodbye.<br>";
+            } else if(qa[userInput]) {
+                chat.innerHTML += "<b>ChatBot:</b> " + qa[userInput] + "<br>";
+            } else {
+                chat.innerHTML += "<b>ChatBot:</b> Sorry, I don't know the answer. Try asking one of the listed questions.<br>";
+            }
+
+            document.getElementById("userInput").value = "";
+            chat.scrollTop = chat.scrollHeight; // auto scroll
+        }
+    </script>
+</body>
+</html>
